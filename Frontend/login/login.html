@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Marketplace</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div id = "container">
+       
+        <h1>Account Login</h1>
+       
+       <p>Sign in to your marketplace account</p>
+       
+       
+       <form id="form">
+           
+          <label for="email">Email
+               <input type="email", id="email", required >
+           </label><br><br>
+
+           <label for="password">Password
+              <input type="password", id="password", required>
+           </label>
+
+           <button  type="submit", id="button">login</button>
+
+       </form><br><br>
+
+       <div id="sign-up">
+        <label for="sign-up-button">don't have an account
+            <button type="button", onclick="goToRegister()", id="sign-up-button">sign up</button>
+        </label>
+       </div>
+
+       <p id="error-msg"></p>
+
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

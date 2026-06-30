@@ -1,0 +1,26 @@
+from fastapi import FastAPI
+from Backend.database import create_db
+from Backend.routes.user import router as user_router
+from Backend.routes.post import router as post_router
+from fastapi.middleware.cors import CORSMiddleware
+
+
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+create_db()
+
+app.include_router(user_router , prefix="/users", tags=["users"])
+app.include_router(post_router, prefix="/posts", tags=["posts"])
+
+
+
+
+
