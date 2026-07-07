@@ -40,7 +40,4 @@ class Post(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     title = Column(String)   
     
-    creator = relationship("User", back_populates="posts")
-    
-     
-    
+    creator = relationship("User", back_populates="posts")  

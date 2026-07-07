@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homepage | Marketplace</title>
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+    <nav id="navbar">
+        <ul id="nav-li">
+            <li id="auth-buttons">
+                <a href="http://127.0.0.1:5500/Frontend/Login/login.html"><button>Login</button></a>
+                <a href="http://127.0.0.1:5500/Frontend/Register/register.html"><button>Register</button></a>
+            </li>
+            <li id="user-button">
+                <a href="http://127.0.0.1:5500/Frontend/Profile-/profile.html"><button>Profile</button></a>
+                <a href="http://127.0.0.1:5500/Frontend/Create-post/create-post.html"><button>Create Post</button></a>
+            </li>
+        </ul>
+        
+
+        <div id="searchbar">
+            <input type="text" placeholder="search">
+            <button id="search-button">search</button>
+        </div>
+
+        <select  id="categoryFilter">
+            <option value="All Categories">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing_Accessories">Clothing_Accessories</option>
+            <option value="Food_Drinks">Food_Drinks</option>
+            <option value="Home_Furniture">Home_Furniture</option>
+            <option value="Health_Beauty">Health_Beauty</option>
+            <option value="Sports_Fitness">Sports_Fitness</option>
+            <option value="Vehicles_Parts">Vehicles_Parts</option>
+            <option value="Books_Stationery">Books_Stationery</option>
+            <option value="Services">Services</option>
+            <option value="Other">Other</option>
+        </select>
+         
+    </nav>
+
+    <div id="post-container">
+
+    </div>
+
+    <script src="homepage.js"></script>
+</body>
+</html>
