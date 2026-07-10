@@ -9,16 +9,14 @@ async function login_user() {
             headers:{ "content-type":"application/json"},
             body: JSON.stringify({email, password})
         })
-        const data = response.json()
+        const data = await response.json()
 
         if (response.ok){
             window.location.href = "http://127.0.0.1:5500/Frontend/Homepage/Homepage.html"
-             localStorage.setItem("token", data.access_token)
+            localStorage.setItem("token", data.access_token)
         }else{
             document.getElementById("error-msg").textContent = data.detail;
         }
-
-       
         return data
 
     }catch(error){

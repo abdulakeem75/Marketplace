@@ -30,18 +30,16 @@ def create_post(post_info: PostCreate, current_user: User = Depends(get_current_
     return new_post
 
 
-
-
-
-
 @router.get('/', response_model = list[PostResponse] )
 
 def get_posts(q: Optional[str] = None, category: Optional[str] = None, database: Session = Depends(get_db)):
     query = database.query(Post)
     if q:
-        query = query.filter(Post.title.contains(q))
+        query = query.filter(Post.title.contains(q)| Post.description.contains(q))
+        return query.order_by(Post.created_at.desc()).all
     if category:
         query = query.filter(Post.category == category)
+        return query.order_by(Post.created_at.desc()).all
     return query.order_by(Post.created_at.desc()).all()
     
 @router.get('/mine', response_model=list[PostResponse])

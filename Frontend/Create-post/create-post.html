@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head></head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create-Post | Marketplace</title>
+    <link rel="stylesheet" href="create-post.css">
+</head>
+<body>
+    <form id="form">
+         
+        <label for="title">Title
+              <input type="text", id="title", required>
+        </label><br><br>
+
+        <label for="description">Description
+              <input type="text", id="description", required>
+        </label><br><br>
+
+        <label for="price">Price
+              <input type="text", id="price", required>
+        </label><br><br>
+
+        <label for="category">Category
+            <select  id="category">
+               <option value="Electronics">Electronics</option>
+               <option value="Clothing_Accessories">Clothing_Accessories</option>
+               <option value="Food_Drinks">Food_Drinks</option>
+               <option value="Home_Furniture">Home_Furniture</option>
+               <option value="Health_Beauty">Health_Beauty</option>
+               <option value="Sports_Fitness">Sports_Fitness</option>
+               <option value="Vehicles_Parts">Vehicles_Parts</option>
+               <option value="Books_Stationery">Books_Stationery</option>
+               <option value="Services">Services</option>
+               <option value="Other">Other</option>
+           </select>
+        </label><br><br>
+
+        <button  type="submit", onclick=""  id="button">create</button>
+    </form>    
+    <div id="err-msg"></div>
+
+    <script src="create-post.js"></script>
+</body>
+</html>
+
+ 
