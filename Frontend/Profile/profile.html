@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Marketplace</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+ 
+    <form id="form" style="display: none;">
+        <label for="phone">change phone
+            <input type="tel" id="phone" , required>
+        </label><br><br>
+        <label for="password">change password
+            <input type="password" id="password" , required>
+        </label>
+        <button id="edit", onclick="updateUserInfo()">change</button>
+        <button id="cancel", onclick=" location.reload()">cancel</button>
+        <div id="error-msg"></div>
+    </form>
+
+    <div id="container">
+        <a href="http://127.0.0.1:5500/Frontend/Homepage/homepage.html"><button>Homepage</button></a><br><br>
+        <a href="http://127.0.0.1:5500/Frontend/Create-post/create-post.html"><button>Create Post</button></a><br><br>
+        <button id="edit-profile", onclick='openForm()'>edit profile</button><br><br>
+
+
+        <div id="user-info"><br><br>
+
+        </div>
+
+
+
+        <div id="user-posts"><br><br>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="profile.js"></script>
+</body>
+</html>

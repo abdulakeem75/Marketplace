@@ -44,25 +44,13 @@ def get_posts(q: Optional[str] = None, category: Optional[str] = None, database:
     
 @router.get('/mine', response_model=list[PostResponse])
 def get_current_user_post (current_user: User = Depends(get_current_user), database: Session = Depends(get_db)):
-    return database.query(Post).filter(Post.user_id == current_user.id).all()
-
-@router.delete('/')
-def delete_post(current_user:User = Depends(get_current_user), database:Session =Depends(get_db)):
-    post_to_delete = database.query(Post).filter(Post.user_id == current_user.id).first()
-    if post_to_delete:
-        database.delete(post_to_delete)
-        database.commit()
-        return {"message": "Post deleted successfully"}
-    else:
-        return {"message": "No post found for the current user"}
+    query = database.query(Post).filter(Post.user_id == current_user.id)
+    return query.order_by(Post.created_at.desc()).all()
 
 
-
-    
-@router.delete('/delete_all')
-def delete_all_post( database:Session =Depends(get_db)):
-    # Use the query `.delete()` method to remove all Post rows efficiently
+@router.delete("/")
+def delete_all_posts(database :Session =Depends(get_db)):
     deleted_count = database.query(Post).delete(synchronize_session=False)
     database.commit()
-    return {"message": f"Deleted {deleted_count} posts"}
+    return {"message": f"Deleted {deleted_count} post"}
     

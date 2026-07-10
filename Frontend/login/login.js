@@ -17,6 +17,7 @@ async function login_user() {
         }else{
             document.getElementById("error-msg").textContent = data.detail;
         }
+       
         return data
 
     }catch(error){

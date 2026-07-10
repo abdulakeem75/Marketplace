@@ -80,6 +80,9 @@ function displayData(posts) {
                 <div style="margin: 5px 0;">
                     <strong>Contact:</strong> ${post.creator?.phone || 'No phone available'}
                 </div>
+                <div style="margin: 5px 0;">
+                    <strong>Email:</strong> ${post.creator?.email || 'No email available'}
+                </div>
                 <div style="margin-top: 10px; font-size: 12px; color: #666;">
                     Posted: ${new Date(post.created_at).toLocaleDateString() || 'Recently'}
                 </div>
