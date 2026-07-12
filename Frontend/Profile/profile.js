@@ -1,16 +1,61 @@
 document.getElementById("form").style.display = "none";
 document.getElementById("container").style.display = "block";
 const token = localStorage.getItem("token");
+if (!token) {
+    window.location.href = "http://127.0.0.1:5500/Frontend/Login/login.html";
+}
+function openForm(){
+    document.getElementById("form").style.display = "block";
+    document.getElementById("container").style.display = "none";
+}
+
+async function updateUserInfo (){
+    const phone = document.getElementById("phone").value;
+    const password = document.getElementById("password").value;
+  
+    try{
+        const response = await fetch("http://127.0.0.1:8000/users/update", {
+            method: "PUT",
+            headers:{"content-type":"application/json",  "Authorization": `Bearer ${token}`},
+            body: JSON.stringify({phone, password})
+        });
+        const data = await response.json();
+       if (response.ok){
+            location.reload();
+        }else{
+            document.getElementById("error-msg").textContent = data.detail;
+        }
+        return data;
+
+    }catch(error){
+       console.error(error)
+    };
+}
+
 
 
 async function getUser() {
+    let response ;
     const userInfoContainer = document.getElementById("user-info")
+    const urlParams = new URLSearchParams(window.location.search);
+    const user_id = urlParams.get('user_id');
+   
 
     try{
-        const response = await fetch("http://127.0.0.1:8000/users/me",{
-            method: "GET",
-            headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
-        })
+        if (user_id){
+            console.log(user_id)
+            response = await fetch(`http://127.0.0.1:8000/users/id_user?user_id=${user_id}`,{
+                method: "GET",
+                headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
+            })
+
+        }else{
+            response = await fetch("http://127.0.0.1:8000/users/me",{
+                method: "GET",
+                headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
+            })
+        }
+        
         const data = await response.json()
         if(response.ok){
 
@@ -33,13 +78,25 @@ async function getUser() {
 }
 
 async function getUserPosts() {
-    const userPostContainer = document.getElementById("user-posts")
+    let response ; 
+    const userPostContainer = document.getElementById("user-posts");
+    const urlParams = new URLSearchParams(window.location.search);
+    const user_id = urlParams.get('user_id');
 
     try{
-        const response = await fetch("http://127.0.0.1:8000/posts/mine",{
-            method: "GET",
-            headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
-        })
+        if (user_id){
+            console.log(user_id)
+            response = await fetch(`http://127.0.0.1:8000/posts/user_post?user_id=${user_id}`,{
+                method: "GET",
+                headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
+            })
+        }else{
+            response = await fetch("http://127.0.0.1:8000/posts/mine",{
+                method: "GET",
+                headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
+            })
+        }
+       
         const posts = await response.json()
         if(response.ok){
             if (posts.length === 0) {
@@ -48,12 +105,13 @@ async function getUserPosts() {
             }
             posts.forEach(post => {
                 const postCard = `
-                    <div class="post-card" style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">  
+                    <div class="post-card" style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;"> 
+                        ${post.image_url ? `<img src="${post.image_url}" style="width:100%; max-height:200px; object-fit:cover;">` : ''} 
                         <h3>${post.title}</h3>
                         <p>${post.description}</p>
                         <div style="margin: 10px 0;">
                             <strong>Price:</strong> $${post.price || 'N/A'}
-                        </div
+                        </div>
 
                         <div style="margin: 5px 0;">
                             <strong>Category:</strong> ${post.category || 'Uncategorized'}
@@ -89,31 +147,4 @@ document.addEventListener("DOMContentLoaded",getUser)
 document.addEventListener("DOMContentLoaded",getUserPosts)
 
 
-function openForm(){
-    document.getElementById("form").style.display = "block";
-    document.getElementById("container").style.display = "none";
-}
-
-async function updateUserInfo (){
-    const phone = document.getElementById("phone").value;
-    const password = document.getElementById("password").value;
-  
-    try{
-        const response = await fetch("http://127.0.0.1:8000/users/update", {
-            method: "PUT",
-            headers:{"content-type":"application/json",  "Authorization": `Bearer ${token}`},
-            body: JSON.stringify({phone, password})
-        });
-        const data = await response.json();
-       if (response.ok){
-            location.reload();
-        }else{
-            document.getElementById("error-msg").textContent = data.detail;
-        }
-        return data;
-
-    }catch(error){
-       console.error(error)
-    };
-}
 

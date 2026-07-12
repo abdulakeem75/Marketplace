@@ -1,5 +1,8 @@
 const form = document.getElementById("form");
-
+ const token = localStorage.getItem("token");
+if (!token) {
+    window.location.href = "http://127.0.0.1:5500/Frontend/Login/login.html";
+}
 
 
 async function createPost() {
@@ -8,14 +11,21 @@ async function createPost() {
     const description = document.getElementById("description").value;
     const price = document.getElementById("price").value;
     const category = document.getElementById("category").value;
-    const token = localStorage.getItem("token");
+    const image = document.getElementById("image").files[0]
+
+    const formData = new FormData();
+    formData.append("title", title);
+    formData.append("description", description);
+    formData.append("price", price);
+    formData.append("category", category);
+    formData.append("image", image)  ; 
    
 
     try {
         const response = await fetch("http://127.0.0.1:8000/posts/" ,{
             method: "POST",
-            headers:{"content-type":"application/json",  "Authorization": `Bearer ${token}`},
-            body: JSON.stringify({title, description, price, category})
+            headers:{"Authorization": `Bearer ${token}`},
+            body: formData
         });
         const data = await response.json();
 

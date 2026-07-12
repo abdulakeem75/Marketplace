@@ -43,6 +43,7 @@ class PostResponse(BaseModel):
     category: Categories
     id: int
     created_at: datetime.datetime
+    image_url: Optional[str] = None
     creator: 'UserResponse'
     model_config = ConfigDict(from_attributes=True)
     

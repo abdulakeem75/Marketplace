@@ -12,8 +12,8 @@ async function login_user() {
         const data = await response.json()
 
         if (response.ok){
-            window.location.href = "http://127.0.0.1:5500/Frontend/Homepage/Homepage.html"
             localStorage.setItem("token", data.access_token)
+            window.location.href = "http://127.0.0.1:5500/Frontend/Homepage/Homepage.html"
         }else{
             document.getElementById("error-msg").textContent = data.detail;
         }

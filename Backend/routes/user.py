@@ -72,3 +72,9 @@ def delete_all_user(database :Session =Depends(get_db)):
     database.commit()
     return {"message": f"Deleted {deleted_count} user"}
     
+
+@router.get("/id_user", response_model=UserResponse)
+def get_user(user_id:str , database:Session = Depends(get_db)):
+    user_id1 = int(user_id)
+    query = database.query(User).filter(User.id == user_id1).first()
+    return query

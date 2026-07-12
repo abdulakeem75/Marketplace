@@ -65,17 +65,18 @@ function displayData(posts) {
     posts.forEach(post => {
         const postCard = `
             <div class="post-card" style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                ${post.image_url ? `<img src="${post.image_url}" style="width:100%; max-height:200px; object-fit:cover;">` : ''}
                 <h3>${post.title}</h3>
                 <p>${post.description}</p>
                 <div style="margin: 10px 0;">
                     <strong>Price:</strong> $${post.price || 'N/A'}
-                </div
+                </div>
 
                 <div style="margin: 5px 0;">
                     <strong>Category:</strong> ${post.category || 'Uncategorized'}
                 </div>
                 <div style="margin: 5px 0;">
-                    <strong>Seller:</strong> <button>${post.creator?.username || 'Unknown'}</button>
+                    <strong>Seller:</strong> <button onclick="window.location.href='http://127.0.0.1:5500/Frontend/Profile/profile.html?user_id=' + encodeURIComponent('${post.creator.id}')">${post.creator?.username || 'Unknown'}</button>
                 </div>
                 <div style="margin: 5px 0;">
                     <strong>Contact:</strong> ${post.creator?.phone || 'No phone available'}

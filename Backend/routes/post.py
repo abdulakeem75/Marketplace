@@ -2,28 +2,47 @@ from sqlalchemy.orm import Session
 from Backend.database import get_db
 from Backend.models import User, Post
 from Backend.routes.user import get_current_user
-from fastapi import Depends, APIRouter
+from fastapi import Depends, APIRouter, UploadFile, File, Form
 from Backend.schemas import PostCreate,PostResponse
 from Backend.auth import get_current_user
 from typing import Optional 
+import shutil
+import uuid
 
 
 
 router = APIRouter()
 
-@router.post('/', response_model= PostResponse)
-def create_post(post_info: PostCreate, current_user: User = Depends(get_current_user) ,database : Session = Depends(get_db)):
+@router.post("/", response_model=PostResponse)
+async def create_post(
+    title: str = Form(...),
+    description: str = Form(...),
+    price: float = Form(...),
+    category: str = Form(...),
+    image: UploadFile = File(None),
+    current_user: User = Depends(get_current_user),
+    database: Session = Depends(get_db)
+):
+    image_url = None
+    if image and image.filename:
+        ext = image.filename.split(".")[-1]
+        filename = f"{uuid.uuid4()}.{ext}"
+        path = f"uploads/{filename}"
+        with open(path, "wb") as f:
+            shutil.copyfileobj(image.file, f)
+        image_url = f"http://127.0.0.1:8000/uploads/{filename}"
     
     
     current_user_id = current_user.id
     
     new_post = Post(
-        title = post_info.title,
-        description = post_info.description,
-        price = post_info.price,
-        category = post_info.category,
-        user_id = current_user_id
-    )
+        title = title,
+        description = description,
+        price = price,
+        category = category,
+        user_id = current_user_id,
+        image_url = image_url
+)
     database.add(new_post)
     database.commit()
     database.refresh(new_post)
@@ -36,10 +55,12 @@ def get_posts(q: Optional[str] = None, category: Optional[str] = None, database:
     query = database.query(Post)
     if q:
         query = query.filter(Post.title.contains(q)| Post.description.contains(q))
-        return query.order_by(Post.created_at.desc()).all
+        post = query.order_by(Post.created_at.desc()).all()
+        return post
     if category:
         query = query.filter(Post.category == category)
-        return query.order_by(Post.created_at.desc()).all
+        post =  query.order_by(Post.created_at.desc()).all()
+        return post
     return query.order_by(Post.created_at.desc()).all()
     
 @router.get('/mine', response_model=list[PostResponse])
@@ -47,6 +68,12 @@ def get_current_user_post (current_user: User = Depends(get_current_user), datab
     query = database.query(Post).filter(Post.user_id == current_user.id)
     return query.order_by(Post.created_at.desc()).all()
 
+
+@router.get('/user_post', response_model=list[PostResponse])
+def get_user_post (user_id : str , database: Session = Depends(get_db)):
+    user_id1 = int(user_id)
+    query = database.query(Post).filter(Post.user_id == user_id1)
+    return query.order_by(Post.created_at.desc()).all()
 
 @router.delete("/")
 def delete_all_posts(database :Session =Depends(get_db)):

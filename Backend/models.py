@@ -39,5 +39,7 @@ class Post(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     title = Column(String)   
+    image_url = Column(String, nullable=True)
+    
     
     creator = relationship("User", back_populates="posts")  
