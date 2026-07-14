@@ -48,6 +48,9 @@ async function getUser() {
                 method: "GET",
                 headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
             })
+            document.getElementById("edit-profile").style.display = "none";
+            document.getElementById("post").parentElement.style.display = "none"
+            
 
         }else{
             response = await fetch("http://127.0.0.1:8000/users/me",{
@@ -103,6 +106,8 @@ async function getUserPosts() {
                 userPostContainer.innerHTML = '<p>create your first post</p>';
                 return;
             }
+            userPostContainer.innerHTML = '<div class="posts-grid"></div>';
+            const grid = userPostContainer.querySelector('.posts-grid');
             posts.forEach(post => {
                 const postCard = `
                     <div class="post-card" style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;"> 
@@ -131,7 +136,7 @@ async function getUserPosts() {
 
                     </div>
                 `;
-                userPostContainer.innerHTML += postCard;
+                grid.innerHTML += postCard;
             })
         
       
