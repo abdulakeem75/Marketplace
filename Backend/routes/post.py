@@ -75,4 +75,9 @@ def get_user_post (user_id : str , database: Session = Depends(get_db)):
     query = database.query(Post).filter(Post.user_id == user_id1)
     return query.order_by(Post.created_at.desc()).all()
 
+@router.delete("/")
+def delete_all_posts(database :Session =Depends(get_db)):
+    deleted_count = database.query(Post).delete(synchronize_session=False)
+    database.commit()
+    return {"message": f"Deleted {deleted_count} post"}
     

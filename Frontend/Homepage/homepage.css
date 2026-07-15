@@ -220,17 +220,3 @@ body {
 .post-card button:hover {
   color: var(--brand-dark);
 }
-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #f0f0f0;
-    padding: 1rem;
-    text-align: center;
-}
-
-/* Add padding to body so content doesn't hide behind footer */
-body {
-    padding-bottom: 80px; /* adjust based on footer height */
-}
