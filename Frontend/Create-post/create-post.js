@@ -1,7 +1,7 @@
 const form = document.getElementById("form");
  const token = localStorage.getItem("token");
 if (!token) {
-    window.location.href = "http://127.0.0.1:5500/Frontend/Login/login.html";
+    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/login/login.html";
 }
 
 
@@ -22,7 +22,7 @@ async function createPost() {
    
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/posts/" ,{
+        const response = await fetch("https://marketplace-1-irqt.onrender.com/posts/" ,{
             method: "POST",
             headers:{"Authorization": `Bearer ${token}`},
             body: formData
@@ -30,7 +30,7 @@ async function createPost() {
         const data = await response.json();
 
         if (response.ok){
-            window.location.href = "http://127.0.0.1:5500/Frontend/Homepage/homepage.html";
+            window.location.href = "https://cheery-syrniki-7a1881.netlify.app/homepage/index.html";
         } else{
             document.getElementById("error-msg").textContent = data.detail;
         };
@@ -46,5 +46,5 @@ form.onsubmit =  async event =>{
 }
 
 function goToHomepage() {
-    window.location.href = "http://127.0.0.1:5500/Frontend/Homepage/homepage.html";
+    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/homepage/index.html";
 }

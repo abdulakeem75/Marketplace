@@ -30,7 +30,7 @@ async def create_post(
         path = f"uploads/{filename}"
         with open(path, "wb") as f:
             shutil.copyfileobj(image.file, f)
-        image_url = f"http://127.0.0.1:8000/uploads/{filename}"
+        image_url = f"https://marketplace-1-irqt.onrender.com/uploads/{filename}"
     
     
     current_user_id = current_user.id

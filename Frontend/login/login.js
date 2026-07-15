@@ -4,7 +4,7 @@ async function login_user() {
 
     try{
        
-        const response = await fetch("http://127.0.0.1:8000/users/login",{
+        const response = await fetch("https://marketplace-1-irqt.onrender.com/users/login",{
             method:"POST",
             headers:{ "content-type":"application/json"},
             body: JSON.stringify({email, password})
@@ -13,7 +13,7 @@ async function login_user() {
 
         if (response.ok){
             localStorage.setItem("token", data.access_token)
-            window.location.href = "http://127.0.0.1:5500/Frontend/Homepage/Homepage.html"
+            window.location.href = "https://cheery-syrniki-7a1881.netlify.app/homepage/index.html"
         }else{
             document.getElementById("error-msg").textContent = data.detail;
         }
@@ -34,5 +34,5 @@ form.onsubmit = async event =>{
 }
 
 function goToRegister(){
-    window.location.href = "http://127.0.0.1:5500/Frontend/Register/register.html"
+    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/register/register.html"
 }

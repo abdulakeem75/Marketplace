@@ -2,7 +2,7 @@ document.getElementById("form").style.display = "none";
 document.getElementById("container").style.display = "block";
 const token = localStorage.getItem("token");
 if (!token) {
-    window.location.href = "http://127.0.0.1:5500/Frontend/Login/login.html";
+    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/login/login.html";
 }
 function openForm(){
     document.getElementById("form").style.display = "block";
@@ -14,7 +14,7 @@ async function updateUserInfo (){
     const password = document.getElementById("password").value;
   
     try{
-        const response = await fetch("http://127.0.0.1:8000/users/update", {
+        const response = await fetch("https://marketplace-1-irqt.onrender.com/users/update", {
             method: "PUT",
             headers:{"content-type":"application/json",  "Authorization": `Bearer ${token}`},
             body: JSON.stringify({phone, password})
@@ -44,7 +44,7 @@ async function getUser() {
     try{
         if (user_id){
             console.log(user_id)
-            response = await fetch(`http://127.0.0.1:8000/users/id_user?user_id=${user_id}`,{
+            response = await fetch(`https://marketplace-1-irqt.onrender.com/users/id_user?user_id=${user_id}`,{
                 method: "GET",
                 headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
             })
@@ -53,7 +53,7 @@ async function getUser() {
             
 
         }else{
-            response = await fetch("http://127.0.0.1:8000/users/me",{
+            response = await fetch("https://marketplace-1-irqt.onrender.com/users/me",{
                 method: "GET",
                 headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
             })
@@ -89,12 +89,12 @@ async function getUserPosts() {
     try{
         if (user_id){
             console.log(user_id)
-            response = await fetch(`http://127.0.0.1:8000/posts/user_post?user_id=${user_id}`,{
+            response = await fetch(`https://marketplace-1-irqt.onrender.com/posts/user_post?user_id=${user_id}`,{
                 method: "GET",
                 headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
             })
         }else{
-            response = await fetch("http://127.0.0.1:8000/posts/mine",{
+            response = await fetch("https://marketplace-1-irqt.onrender.com/posts/mine",{
                 method: "GET",
                 headers: {"content-type":"application/json",  "Authorization": `Bearer ${token}`},
             })

@@ -24,18 +24,18 @@ async function fetchPosts(){
 
         if(search_content){
            
-         response = await fetch(`http://127.0.0.1:8000/posts/?q=${search_content}`,{
+         response = await fetch(`https://marketplace-1-irqt.onrender.com/posts/?q=${search_content}`,{
             method: "GET",
             headers:{"content-type":"application/json"}
         });
     } else if (category_filter && category_filter !== 'All Categories'){
            
-          response = await fetch(`http://127.0.0.1:8000/posts/?category=${category_filter}`,{
+          response = await fetch(`https://marketplace-1-irqt.onrender.com/posts/?category=${category_filter}`,{
             method: "GET",
             headers:{"content-type":"application/json"}
         });
     } else {
-         response = await fetch("http://127.0.0.1:8000/posts/",{
+         response = await fetch("https://marketplace-1-irqt.onrender.com/posts/",{
             method: "GET",
             headers:{"content-type":"application/json"},
         });
@@ -76,7 +76,7 @@ function displayData(posts) {
                     <strong>Category:</strong> ${post.category || 'Uncategorized'}
                 </div>
                 <div style="margin: 5px 0;">
-                    <strong>Seller:</strong> <button onclick="window.location.href='http://127.0.0.1:5500/Frontend/Profile/profile.html?user_id=' + encodeURIComponent('${post.creator.id}')">${post.creator?.username || 'Unknown'}</button>
+                    <strong>Seller:</strong> <button onclick="window.location.href='https://cheery-syrniki-7a1881.netlify.app/profile/profile.html?user_id=' + encodeURIComponent('${post.creator.id}')">${post.creator?.username || 'Unknown'}</button>
                 </div>
                 <div style="margin: 5px 0;">
                     <strong>Contact:</strong> ${post.creator?.phone || 'No phone available'}
