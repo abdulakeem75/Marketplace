@@ -1,7 +1,7 @@
 const form = document.getElementById("form");
  const token = localStorage.getItem("token");
 if (!token) {
-    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/login/login.html";
+    window.location.href = "https://online-marketplace01.netlify.app/login/login.html";
 }
 
 
@@ -30,7 +30,7 @@ async function createPost() {
         const data = await response.json();
 
         if (response.ok){
-            window.location.href = "https://cheery-syrniki-7a1881.netlify.app/homepage/index.html";
+            window.location.href = "https://online-marketplace01.netlify.app/homepage/index.html";
         } else{
             document.getElementById("error-msg").textContent = data.detail;
         };
@@ -46,5 +46,5 @@ form.onsubmit =  async event =>{
 }
 
 function goToHomepage() {
-    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/homepage/index.html";
+    window.location.href = "https://online-marketplace01.netlify.app/homepage/index.html";
 }

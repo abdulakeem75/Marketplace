@@ -76,7 +76,7 @@ function displayData(posts) {
                     <strong>Category:</strong> ${post.category || 'Uncategorized'}
                 </div>
                 <div style="margin: 5px 0;">
-                    <strong>Seller:</strong> <button onclick="window.location.href='https://cheery-syrniki-7a1881.netlify.app/profile/profile.html?user_id=' + encodeURIComponent('${post.creator.id}')">${post.creator?.username || 'Unknown'}</button>
+                    <strong>Seller:</strong> <button onclick="window.location.href='https://online-marketplace01.netlify.app/profile/profile.html?user_id=' + encodeURIComponent('${post.creator.id}')">${post.creator?.username || 'Unknown'}</button>
                 </div>
                 <div style="margin: 5px 0;">
                     <strong>Contact:</strong> ${post.creator?.phone || 'No phone available'}

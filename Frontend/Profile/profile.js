@@ -2,7 +2,7 @@ document.getElementById("form").style.display = "none";
 document.getElementById("container").style.display = "block";
 const token = localStorage.getItem("token");
 if (!token) {
-    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/login/login.html";
+    window.location.href = "https://online-marketplace01.netlify.app/login/login.html";
 }
 function openForm(){
     document.getElementById("form").style.display = "block";

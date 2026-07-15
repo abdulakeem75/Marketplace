@@ -13,7 +13,7 @@ async function login_user() {
 
         if (response.ok){
             localStorage.setItem("token", data.access_token)
-            window.location.href = "https://cheery-syrniki-7a1881.netlify.app/homepage/index.html"
+            window.location.href = "https://online-marketplace01.netlify.app/homepage/index.html"
         }else{
             document.getElementById("error-msg").textContent = data.detail;
         }
@@ -34,5 +34,5 @@ form.onsubmit = async event =>{
 }
 
 function goToRegister(){
-    window.location.href = "https://cheery-syrniki-7a1881.netlify.app/register/register.html"
+    window.location.href = "https://online-marketplace01.netlify.app/register/register.html"
 }
