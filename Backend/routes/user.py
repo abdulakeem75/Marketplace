@@ -66,13 +66,6 @@ def update_user(user_update: UserUpdate, current_user: User = Depends(get_curren
     database.refresh(current_user)
     return current_user
 
-@router.delete("/")
-def delete_all_user(database :Session =Depends(get_db)):
-    deleted_count = database.query(User).delete(synchronize_session=False)
-    database.commit()
-    return {"message": f"Deleted {deleted_count} user"}
-    
-
 @router.get("/id_user", response_model=UserResponse)
 def get_user(user_id:str , database:Session = Depends(get_db)):
     user_id1 = int(user_id)
