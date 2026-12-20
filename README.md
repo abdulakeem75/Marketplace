@@ -30,3 +30,15 @@ git clone https://github.com/abdulakeem75/<repo-name>
 cd <repo-name>
 pip install -r requirements.txt
 uvicorn main:app --reload
+
+## What I Learned
+
+Debugging real deployment issues: bcrypt version incompatibility, CORS errors, redirect bugs, and case-sensitive file paths on Netlify.
+
+## Live Demo
+
+
+
+## Author
+
+Sanusi Abdulakeem - [GitHub](https://github.com/abdulakeem75)
