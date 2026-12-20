@@ -37,7 +37,7 @@ Debugging real deployment issues: bcrypt version incompatibility, CORS errors, r
 
 ## Live Demo
 
-
+https://abdul-marketplace.netlify.app/
 
 ## Author
 
